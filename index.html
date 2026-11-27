@@ -17,6 +17,7 @@
         <section class="section">
             <h2 class="section-title">工具类</h2>
             <div class="tools-grid">
+                <!-- 番茄钟 -->
                 <div class="tool-card" id="tomato-card" role="button" tabindex="0">
                     <img src="A1.png" alt="番茄钟" class="tool-image">
                     <div class="tool-info">
@@ -24,6 +25,17 @@
                         <p class="tool-desc">简洁优雅的专注计时器</p>
                     </div>
                 </div>
+
+                <!-- 番茄工具箱 -->
+                <div class="tool-card" id="fqgjx-card" role="button" tabindex="0">
+                    <div class="tool-image" style="background: linear-gradient(135deg, #ff6b4a, #ff9a7a); display: flex; align-items: center; justify-content: center; font-size: 1.8rem;">🧰</div>
+                    <div class="tool-info">
+                        <h3>番茄工具箱</h3>
+                        <p class="tool-desc">专注时钟 · 进制转换 · 文本图片 · 二维码 · 计算器</p>
+                    </div>
+                </div>
+
+                <!-- ECG · 心电监护 -->
                 <div class="tool-card" id="ecg-card" role="button" tabindex="0">
                     <img src="A2.png" alt="ECG · 心电监护" class="tool-image">
                     <div class="tool-info">
@@ -31,6 +43,8 @@
                         <p class="tool-desc">Web Bluetooth 实时心电波形</p>
                     </div>
                 </div>
+
+                <!-- WUJING ·無境 -->
                 <div class="tool-card" id="wujing-card" role="button" tabindex="0">
                     <img src="A5.jpg" alt="WUJING ·無境" class="tool-image">
                     <div class="tool-info">
@@ -206,6 +220,37 @@
         </div>
     </div>
 
+    <!-- 番茄工具箱 Modal -->
+    <div class="modal-overlay" id="fqgjx-modal">
+        <div class="modal-content">
+            <button class="modal-close" data-close="fqgjx-modal" aria-label="关闭">✕</button>
+            <h2 class="modal-title">番茄工具箱</h2>
+            <p class="modal-dev"><span>开发者：</span> <span>。</span></p>
+            <div class="modal-section">
+                <h3>软件简介</h3>
+                <p>一款集专注时钟、进制转换、文本处理、图片转换、二维码生成与计算器于一体的离线实用工具箱，所有处理均在本机完成，不上传任何内容。</p>
+            </div>
+            <div class="modal-section">
+                <h3>主要功能</h3>
+                <ul>
+                    <li>专注时钟：可配置的番茄钟计时器</li>
+                    <li>进制转换：支持 2–36 任意进制、超大整数与负数</li>
+                    <li>文本处理：字符数、单词数、行数、UTF-8 字节统计</li>
+                    <li>图片转换：PNG / JPG / WEBP 格式互转、Base64 编码、SVG 矢量化</li>
+                    <li>二维码生成：离线生成，支持中文</li>
+                    <li>计算器与单位转换：四则运算、括号、百分比及常用单位换算</li>
+                </ul>
+            </div>
+            <div class="modal-section">
+                <h3>使用</h3>
+                <p>点击下方按钮进入工具页面，选择所需功能即可使用，无需联网。</p>
+            </div>
+            <div class="modal-actions">
+                <a href="https://fqgjx.pages.dev" target="_blank" rel="noopener" class="modal-btn">前往使用 →</a>
+            </div>
+        </div>
+    </div>
+
     <!-- ECG Modal -->
     <div class="modal-overlay" id="ecg-modal">
         <div class="modal-content">
@@ -297,6 +342,10 @@
                     <div class="submenu-app" data-scroll="tomato-card" role="button" tabindex="0">
                         <img src="A1.png" alt="番茄钟" class="submenu-app-icon">
                         <span class="submenu-app-name">番茄钟</span>
+                    </div>
+                    <div class="submenu-app" data-scroll="fqgjx-card" role="button" tabindex="0">
+                        <div class="submenu-app-icon" style="background: linear-gradient(135deg, #ff6b4a, #ff9a7a); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">🧰</div>
+                        <span class="submenu-app-name">番茄工具箱</span>
                     </div>
                     <div class="submenu-app" data-scroll="ecg-card" role="button" tabindex="0">
                         <img src="A2.png" alt="ECG" class="submenu-app-icon">
@@ -490,24 +539,8 @@
         </div>
     </div>
 
-    <!-- ================= 背景音乐播放器 ================= -->
+    <!-- 悬浮圆形音符图标 (点击提示版权) -->
     <div class="music-player" id="music-player">
-        <div class="music-panel" id="music-panel">
-            <div class="music-info">
-                <h4 id="music-title">加载中...</h4>
-                <p id="music-artist">-</p>
-            </div>
-            <div class="music-controls">
-                <button id="prev-btn" aria-label="上一首">⏮</button>
-                <button id="play-btn" aria-label="播放/暂停">▶</button>
-                <button id="next-btn" aria-label="下一首">⏭</button>
-                <button id="mode-btn" aria-label="播放模式">🔁</button>
-            </div>
-            <div class="music-list" id="music-list">
-                <!-- JS 动态生成 -->
-            </div>
-        </div>
-        
         <button class="music-toggle" id="music-toggle" aria-label="音乐播放器">
             <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M9 18V5l12-2v13"></path>
