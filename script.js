@@ -64,6 +64,7 @@ function bindCardClick(elementId, modalId) {
 
 bindCardClick('tomato-card', 'tomato-modal');
 bindCardClick('fqgjx-card', 'fqgjx-modal');
+bindCardClick('snake-card', 'snake-modal');
 bindCardClick('ecg-card', 'ecg-modal');
 bindCardClick('wujing-card', 'wujing-modal');
 
@@ -177,21 +178,23 @@ document.querySelectorAll('.member-card').forEach(card => {
     });
 })();
 
-// ========== 番茄钟下载区交互 ==========
+// ========== 下载区交互（支持多个下载面板） ==========
 document.addEventListener('DOMContentLoaded', function() {
-    const toggleBtn = document.getElementById('toggle-download');
-    const optionsDiv = document.getElementById('download-options');
-    
-    if (toggleBtn && optionsDiv) {
-        toggleBtn.addEventListener('click', function() {
-            optionsDiv.classList.toggle('active');
-            if (optionsDiv.classList.contains('active')) {
-                toggleBtn.textContent = '收起下载选项';
-            } else {
-                toggleBtn.textContent = '立刻下载';
-            }
-        });
-    }
+    document.querySelectorAll('.download-toggle').forEach(toggleBtn => {
+        const targetId = toggleBtn.getAttribute('data-target');
+        const optionsDiv = targetId ? document.getElementById(targetId) : toggleBtn.nextElementSibling;
+        
+        if (optionsDiv) {
+            toggleBtn.addEventListener('click', function() {
+                optionsDiv.classList.toggle('active');
+                if (optionsDiv.classList.contains('active')) {
+                    toggleBtn.textContent = '收起下载选项';
+                } else {
+                    toggleBtn.textContent = '立刻下载';
+                }
+            });
+        }
+    });
 
     // 处理 "暂不支持" 按钮
     document.querySelectorAll('[data-action="not-supported"]').forEach(btn => {

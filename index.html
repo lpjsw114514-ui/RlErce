@@ -58,8 +58,15 @@
         <!-- 娱乐类 -->
         <section class="section">
             <h2 class="section-title">娱乐类</h2>
-            <div class="entertainment-placeholder">
-                更多有趣内容，敬请期待 …
+            <div class="tools-grid">
+                <!-- 蛇蛇大作战 -->
+                <div class="tool-card" id="snake-card" role="button" tabindex="0">
+                    <img src="A11.png" alt="蛇蛇大作战" class="tool-image">
+                    <div class="tool-info">
+                        <h3>蛇蛇大作战</h3>
+                        <p class="tool-desc">多人联机贪吃蛇对战</p>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -185,8 +192,8 @@
             </div>
             <!-- 下载区域 -->
             <div class="download-section">
-                <button class="modal-btn download-toggle" id="toggle-download">立刻下载</button>
-                <div class="download-options" id="download-options">
+                <button class="modal-btn download-toggle" data-target="tomato-download-options">立刻下载</button>
+                <div class="download-options" id="tomato-download-options">
                     <div class="os-section">
                         <h4>安卓</h4>
                         <div class="cloud-grid">
@@ -247,6 +254,63 @@
             </div>
             <div class="modal-actions">
                 <a href="https://fqgjx.pages.dev" target="_blank" rel="noopener" class="modal-btn">前往使用 →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 蛇蛇大作战 Modal -->
+    <div class="modal-overlay" id="snake-modal">
+        <div class="modal-content">
+            <button class="modal-close" data-close="snake-modal" aria-label="关闭">✕</button>
+            <h2 class="modal-title">蛇蛇大作战</h2>
+            <p class="modal-dev"><span>开发者：</span> <span>。</span></p>
+            <div class="modal-section">
+                <h3>游戏简介</h3>
+                <p>一款多人联机贪吃蛇游戏，支持联机对战与辅助联机，体验吞噬与成长的快感。</p>
+            </div>
+            <div class="modal-section">
+                <h3>主要功能</h3>
+                <ul>
+                    <li>多人实时在线联机对战</li>
+                    <li>流畅的操作与丰富的皮肤</li>
+                    <li>辅助联机工具支持</li>
+                </ul>
+            </div>
+            <div class="modal-section">
+                <h3>在线游玩</h3>
+                <p>点击下方按钮直接进入网页版体验。</p>
+            </div>
+            <div class="modal-actions">
+                <a href="https://tcsdzz.pages.dev" target="_blank" rel="noopener" class="modal-btn">前往游戏 →</a>
+            </div>
+            
+            <!-- 下载区域 -->
+            <div class="download-section">
+                <button class="modal-btn download-toggle" data-target="snake-download-options">立刻下载</button>
+                <div class="download-options" id="snake-download-options">
+                    <!-- 联机版 -->
+                    <div class="os-section">
+                        <h4>联机版</h4>
+                        <div class="cloud-grid">
+                            <a href="https://github.com/lpjsw114514-ui/sheshedazuozhan/releases/latest/download/1.exe" target="_blank" rel="noopener" class="cloud-btn">GitHub下载</a>
+                            <a href="https://pan.baidu.com/s/1AqzQpLrSzuKJPTUqGMlI8w?pwd=sdzz" target="_blank" rel="noopener" class="cloud-btn">百度网盘</a>
+                            <a href="https://1822156587.share.123pan.cn/123pan/wkOBjv-wHxnA?pwd=tcsd#" target="_blank" rel="noopener" class="cloud-btn">123云盘</a>
+                            <a href="https://pan.quark.cn/s/00205fc84bee" target="_blank" rel="noopener" class="cloud-btn">夸克</a>
+                            <a href="https://pan.xunlei.com/s/VP7WHSqOisAuTDlYXEA3iHirA1#" target="_blank" rel="noopener" class="cloud-btn">迅雷</a>
+                        </div>
+                    </div>
+                    <!-- 辅助联机版 -->
+                    <div class="os-section">
+                        <h4>辅助联机版</h4>
+                        <div class="cloud-grid">
+                            <a href="https://github.com/lpjsw114514-ui/sheshedazuozhan/releases/latest/download/2.exe" target="_blank" rel="noopener" class="cloud-btn">GitHub下载</a>
+                            <a href="https://pan.baidu.com/s/1AqzQpLrSzuKJPTUqGMlI8w?pwd=sdzz" target="_blank" rel="noopener" class="cloud-btn">百度网盘</a>
+                            <a href="https://1822156587.share.123pan.cn/123pan/wkOBjv-wHxnA?pwd=tcsd#" target="_blank" rel="noopener" class="cloud-btn">123云盘</a>
+                            <a href="https://pan.quark.cn/s/00205fc84bee" target="_blank" rel="noopener" class="cloud-btn">夸克</a>
+                            <a href="https://pan.xunlei.com/s/VP7WHSqOisAuTDlYXEA3iHirA1#" target="_blank" rel="noopener" class="cloud-btn">迅雷</a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -350,6 +414,10 @@
                     <div class="submenu-app" data-scroll="ecg-card" role="button" tabindex="0">
                         <img src="A2.png" alt="ECG" class="submenu-app-icon">
                         <span class="submenu-app-name">ECG · 心电监护</span>
+                    </div>
+                    <div class="submenu-app" data-scroll="snake-card" role="button" tabindex="0">
+                        <img src="A11.png" alt="蛇蛇大作战" class="submenu-app-icon">
+                        <span class="submenu-app-name">蛇蛇大作战</span>
                     </div>
                     <div class="submenu-app" data-scroll="top" role="button" tabindex="0">
                         <span class="submenu-app-placeholder">🏠</span>
@@ -464,6 +532,15 @@
                 <h3>成员介绍</h3>
                 <p>我是人</p>
             </div>
+            <div class="modal-section">
+                <h3>开发网站：</h3>
+                <div class="member-apps-grid">
+                    <div class="submenu-app" data-scroll="snake-card" role="button" tabindex="0">
+                        <img src="A11.png" alt="蛇蛇大作战" class="submenu-app-icon">
+                        <span class="submenu-app-name">蛇蛇大作战</span>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -509,7 +586,7 @@
             <button class="modal-close" data-close="member-modal-6" aria-label="关闭">✕</button>
             <h2 class="modal-title">成员信息</h2>
             <div class="member-modal-header">
-                <div class="member-avatar placeholder">?</div>
+                <div class="member-modal-avatar placeholder">?</div>
                 <div class="member-modal-info">
                     <div class="member-modal-name">名称：（待填写）</div>
                     <span class="member-modal-role">成员</span>
