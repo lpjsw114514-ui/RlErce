@@ -682,4 +682,31 @@ body.modal-open {
     .submenu-app-name { font-size: 0.7rem; }
     
     .music-player { bottom: 1.5rem; left: 1.5rem; }
+    /* ========== 问卷链接样式 ========== */
+.survey-link-container {
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+.survey-link {
+    display: inline-block;
+    padding: 0.8rem 1.8rem;
+    background: var(--accent-bg);
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border-radius: 18px;
+    border: 1px solid var(--accent-border);
+    transition: all 0.25s ease;
+}
+
+@media (hover: hover) {
+    .survey-link:hover {
+        background: var(--accent);
+        color: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 107, 74, 0.25);
+    }
+}
 }
