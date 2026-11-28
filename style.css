@@ -682,6 +682,8 @@ body.modal-open {
     .submenu-app-name { font-size: 0.7rem; }
     
     .music-player { bottom: 1.5rem; left: 1.5rem; }
+    }
+
     /* ========== 问卷链接样式 ========== */
 .survey-link-container {
     text-align: center;
@@ -708,5 +710,4 @@ body.modal-open {
         transform: translateY(-2px);
         box-shadow: 0 6px 20px rgba(255, 107, 74, 0.25);
     }
-}
 }
