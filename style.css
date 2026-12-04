@@ -259,7 +259,7 @@ body.modal-open {
     content: '';
     position: absolute;
     top: 2.5rem;
-    bottom: 2.5rem;
+    bottom: 4rem; /* 调整高度，给按钮留出空间 */
     left: 2.5rem;
     width: 2px;
     background: var(--copy-border);
@@ -284,6 +284,31 @@ body.modal-open {
     background: var(--accent);
     border: 2px solid var(--card-bg);
     z-index: 1;
+}
+
+.hidden-timeline-item {
+    display: none;
+}
+
+.timeline-toggle {
+    align-self: flex-start;
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    padding: 0;
+    margin-left: 2rem;
+    margin-top: 0.2rem;
+    position: relative;
+    z-index: 2;
+    transition: color 0.2s;
+    touch-action: manipulation;
+}
+
+.timeline-toggle:hover {
+    color: var(--text-primary);
 }
 
 /* ========== 底部信息 ========== */
@@ -733,10 +758,14 @@ body.modal-open {
     .timeline::before {
         left: 1.5rem;
         top: 2rem;
-        bottom: 2rem;
+        bottom: 3.5rem;
     }
     .timeline-item {
         padding-left: 1.5rem;
+        font-size: 0.85rem;
+    }
+    .timeline-toggle {
+        margin-left: 1.5rem;
         font-size: 0.85rem;
     }
 }
