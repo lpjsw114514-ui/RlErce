@@ -44,29 +44,49 @@ document.querySelectorAll('.modal-close').forEach(btn => {
     });
 });
 
-// ========== 工具卡片点击事件 ==========
-function bindCardClick(elementId, modalId) {
+// ========== 工具及游戏卡片点击事件 ==========
+function bindCardClick(elementId, modalId, closePreviousModal = null) {
     const card = document.getElementById(elementId);
     if (!card) return;
 
     card.addEventListener('click', function(e) {
         e.preventDefault();
-        openModal(modalId);
+        if (closePreviousModal) {
+            closeModal(closePreviousModal);
+            setTimeout(() => {
+                openModal(modalId);
+            }, 300); // 等待前一个弹窗关闭动画完成
+        } else {
+            openModal(modalId);
+        }
     });
 
     card.addEventListener('keydown', function(e) {
         if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            openModal(modalId);
+            if (closePreviousModal) {
+                closeModal(closePreviousModal);
+                setTimeout(() => {
+                    openModal(modalId);
+                }, 300);
+            } else {
+                openModal(modalId);
+            }
         }
     });
 }
 
+// 绑定原有卡片
 bindCardClick('tomato-card', 'tomato-modal');
-bindCardClick('fqgjx-card', 'fqgjx-modal');
 bindCardClick('snake-card', 'snake-modal');
 bindCardClick('ecg-card', 'ecg-modal');
 bindCardClick('wujing-card', 'wujing-modal');
+
+// 绑定“更多”卡片
+bindCardClick('more-tools-card', 'more-tools-modal');
+
+// 绑定“更多”里面的“番茄工具箱”（点击时先关掉“更多”弹窗，再打开工具箱弹窗）
+bindCardClick('fqgjx-card', 'fqgjx-modal', 'more-tools-modal');
 
 // ========== 成员卡片点击事件（弹出模态框） ==========
 document.querySelectorAll('.member-card').forEach(card => {
