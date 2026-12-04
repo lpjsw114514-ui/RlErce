@@ -175,18 +175,6 @@ body.modal-open {
     transform: translateY(-4px);
 }
 
-/* 娱乐类占位（如果有需要） */
-.entertainment-placeholder {
-    background: var(--card-bg);
-    border-radius: 24px;
-    padding: 2.5rem;
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 1rem;
-    border: 2px dashed var(--copy-border);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
-}
-
 /* ========== 成员页 ========== */
 .members-grid {
     display: grid;
@@ -235,14 +223,6 @@ body.modal-open {
     border: 2px solid var(--accent-border);
 }
 
-.member-avatar.placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-faint);
-    font-size: 1.2rem;
-}
-
 .member-role {
     font-size: 0.8rem;
     font-weight: 600;
@@ -262,9 +242,48 @@ body.modal-open {
     flex: 1;
 }
 
-.member-desc.empty {
-    color: var(--text-faint);
-    font-style: italic;
+/* ========== 成长历程时间线 ========== */
+.timeline {
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 2rem 2.5rem;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--card-border);
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    position: relative;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    top: 2.5rem;
+    bottom: 2.5rem;
+    left: 2.5rem;
+    width: 2px;
+    background: var(--copy-border);
+}
+
+.timeline-item {
+    position: relative;
+    padding-left: 2rem;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -3.5px; 
+    top: 6px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--card-bg);
+    z-index: 1;
 }
 
 /* ========== 底部信息 ========== */
@@ -706,4 +725,18 @@ body.modal-open {
     .submenu-app-name { font-size: 0.7rem; }
     .music-player { bottom: 1.5rem; left: 1.5rem; }
     .survey-link { font-size: 0.85rem; padding: 0.6rem 1.2rem; }
+    
+    /* 时间线移动端适配 */
+    .timeline {
+        padding: 1.5rem;
+    }
+    .timeline::before {
+        left: 1.5rem;
+        top: 2rem;
+        bottom: 2rem;
+    }
+    .timeline-item {
+        padding-left: 1.5rem;
+        font-size: 0.85rem;
+    }
 }
