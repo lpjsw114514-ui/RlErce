@@ -26,15 +26,6 @@
                     </div>
                 </div>
 
-                <!-- 番茄工具箱 -->
-                <div class="tool-card" id="fqgjx-card" role="button" tabindex="0">
-                    <img src="A1.png" alt="番茄工具箱" class="tool-image">
-                    <div class="tool-info">
-                        <h3>番茄工具箱</h3>
-                        <p class="tool-desc">专注时钟 · 进制转换 · 文本图片 · 二维码 · 计算器</p>
-                    </div>
-                </div>
-
                 <!-- ECG · 心电监护 -->
                 <div class="tool-card" id="ecg-card" role="button" tabindex="0">
                     <img src="A2.png" alt="ECG · 心电监护" class="tool-image">
@@ -50,6 +41,15 @@
                     <div class="tool-info">
                         <h3>WUJING ·無境</h3>
                         <p class="tool-desc">综合创作团队 · 极简设计</p>
+                    </div>
+                </div>
+
+                <!-- 更多工具 -->
+                <div class="tool-card" id="more-tools-card" role="button" tabindex="0">
+                    <div class="tool-image" style="background: var(--copy-bg); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; color: var(--text-secondary);">...</div>
+                    <div class="tool-info">
+                        <h3>更多...</h3>
+                        <p class="tool-desc">查看全部工具</p>
                     </div>
                 </div>
             </div>
@@ -134,8 +134,7 @@
             </div>
         </section>
 
-    
-                    <!-- 底部联系方式 -->
+        <!-- 底部联系方式 -->
         <section class="section">
             <div class="footer-info">
                 <div class="copy-item" data-copy="1125056057" role="button" tabindex="0">
@@ -167,7 +166,31 @@
                 </a>
             </div>
         </section>
+    </div>
+
+    <div class="toast" id="toast">已复制到剪贴板</div>
+
     <!-- ================= 弹窗区域 ================= -->
+    
+    <!-- 更多工具 Modal -->
+    <div class="modal-overlay" id="more-tools-modal">
+        <div class="modal-content">
+            <button class="modal-close" data-close="more-tools-modal" aria-label="关闭">✕</button>
+            <h2 class="modal-title">更多工具</h2>
+            <div class="tools-grid" style="margin-top: 1.5rem;">
+                <!-- 番茄工具箱 -->
+                <div class="tool-card" id="fqgjx-card" role="button" tabindex="0">
+                    <img src="A1.png" alt="番茄工具箱" class="tool-image">
+                    <div class="tool-info">
+                        <h3>番茄工具箱</h3>
+                        <p class="tool-desc">专注时钟 · 进制转换 · 文本图片 · 二维码 · 计算器</p>
+                    </div>
+                </div>
+                <!-- 以后新增的工具卡片可以放在这里 -->
+            </div>
+        </div>
+    </div>
+
     <!-- 番茄钟 Modal -->
     <div class="modal-overlay" id="tomato-modal">
         <div class="modal-content">
@@ -293,6 +316,13 @@
             <div class="download-section">
                 <button class="modal-btn download-toggle" data-target="snake-download-options">立刻下载</button>
                 <div class="download-options" id="snake-download-options">
+                    <!-- 安卓版 -->
+                    <div class="os-section">
+                        <h4>安卓版</h4>
+                        <div class="cloud-grid">
+                            <a href="https://github.com/lpjsw114514-ui/sheshedazuozhan/releases/latest/download/default.APK" target="_blank" rel="noopener" class="cloud-btn">GitHub下载</a>
+                        </div>
+                    </div>
                     <!-- 联机版 -->
                     <div class="os-section">
                         <h4>联机版</h4>
