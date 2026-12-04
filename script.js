@@ -55,7 +55,7 @@ function bindCardClick(elementId, modalId, closePreviousModal = null) {
             closeModal(closePreviousModal);
             setTimeout(() => {
                 openModal(modalId);
-            }, 300); // 等待前一个弹窗关闭动画完成
+            }, 300);
         } else {
             openModal(modalId);
         }
@@ -83,7 +83,7 @@ bindCardClick('wujing-card', 'wujing-modal');
 bindCardClick('snake-card', 'snake-modal');
 bindCardClick('more-tools-card', 'more-tools-modal');
 
-// 绑定“更多”弹窗里的全部工具卡片（点击后关闭“更多”，打开对应详情）
+// 绑定“更多”弹窗里的全部工具卡片
 bindCardClick('more-tomato-card', 'tomato-modal', 'more-tools-modal');
 bindCardClick('more-ecg-card', 'ecg-modal', 'more-tools-modal');
 bindCardClick('more-wujing-card', 'wujing-modal', 'more-tools-modal');
@@ -236,4 +236,25 @@ document.addEventListener('DOMContentLoaded', function() {
             window.showToast('由于版权问题，此组件在当前国家和地区暂不可用');
         });
     }
+});
+
+// ========== 成长历程展开/收起 ==========
+document.addEventListener('DOMContentLoaded', function() {
+    const toggleBtn = document.getElementById('timeline-toggle');
+    if (!toggleBtn) return;
+
+    toggleBtn.addEventListener('click', function() {
+        const hiddenItems = document.querySelectorAll('.hidden-timeline-item');
+        const isHidden = hiddenItems[0].style.display === 'none';
+
+        hiddenItems.forEach(item => {
+            if (isHidden) {
+                item.style.display = 'block';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+
+        toggleBtn.textContent = isHidden ? '收起' : '更多';
+    });
 });
