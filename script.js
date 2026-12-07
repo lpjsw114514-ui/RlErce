@@ -78,16 +78,11 @@ function bindCardClick(elementId, modalId, closePreviousModal = null) {
 
 // 绑定主界面卡片
 bindCardClick('tomato-card', 'tomato-modal');
+bindCardClick('fqgjx-card', 'fqgjx-modal');
 bindCardClick('ecg-card', 'ecg-modal');
-bindCardClick('wujing-card', 'wujing-modal');
 bindCardClick('snake-card', 'snake-modal');
-bindCardClick('more-tools-card', 'more-tools-modal');
-
-// 绑定“更多”弹窗里的全部工具卡片
-bindCardClick('more-tomato-card', 'tomato-modal', 'more-tools-modal');
-bindCardClick('more-ecg-card', 'ecg-modal', 'more-tools-modal');
-bindCardClick('more-wujing-card', 'wujing-modal', 'more-tools-modal');
-bindCardClick('more-fqgjx-card', 'fqgjx-modal', 'more-tools-modal');
+bindCardClick('wujing-card', 'wujing-modal');
+bindCardClick('yima-card', 'yima-modal');
 
 // ========== 成员卡片点击事件（弹出模态框） ==========
 document.querySelectorAll('.member-card').forEach(card => {
