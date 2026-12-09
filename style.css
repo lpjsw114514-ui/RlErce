@@ -242,73 +242,72 @@ body.modal-open {
     flex: 1;
 }
 
-/* ========== 成长历程时间线 ========== */
-.timeline {
-    background: var(--card-bg);
+/* ========== 成长历程（横向滑动） ========== */
+.timeline-container {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
     border-radius: 24px;
-    padding: 2rem 2.5rem;
     box-shadow: var(--card-shadow);
     border: 1px solid var(--card-border);
+    background: var(--card-bg);
+    /* 隐藏默认滚动条并重新美化 */
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent-border) transparent;
+}
+
+.timeline-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.timeline-container::-webkit-scrollbar-track {
+    background: var(--copy-bg);
+    border-radius: 0 0 24px 24px;
+}
+
+.timeline-container::-webkit-scrollbar-thumb {
+    background: var(--accent-border);
+    border-radius: 10px;
+}
+
+.timeline-container::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+.timeline-track {
+    display: flex;
+    gap: 1rem;
+    padding: 1.5rem 1.5rem 2rem 1.5rem; /* 底部留出空间给滚动条 */
+    width: max-content;
+}
+
+.timeline-card {
+    width: 240px;
+    background: var(--copy-bg);
+    border: 1px solid var(--copy-border);
+    border-radius: 16px;
+    padding: 1.2rem;
     display: flex;
     flex-direction: column;
-    gap: 1.2rem;
-    position: relative;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    transition: all 0.2s;
 }
 
-.timeline::before {
-    content: '';
-    position: absolute;
-    top: 2.5rem;
-    bottom: 4rem; /* 调整高度，给按钮留出空间 */
-    left: 2.5rem;
-    width: 2px;
-    background: var(--copy-border);
+.timeline-date {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-bg);
+    padding: 0.2rem 0.6rem;
+    border-radius: 8px;
+    align-self: flex-start;
 }
 
-.timeline-item {
-    position: relative;
-    padding-left: 2rem;
+.timeline-content {
     font-size: 0.95rem;
     color: var(--text-secondary);
     line-height: 1.5;
-}
-
-.timeline-item::before {
-    content: '';
-    position: absolute;
-    left: -3.5px; 
-    top: 6px;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
-    border: 2px solid var(--card-bg);
-    z-index: 1;
-}
-
-.hidden-timeline-item {
-    display: none;
-}
-
-.timeline-toggle {
-    align-self: flex-start;
-    background: none;
-    border: none;
-    color: var(--accent);
-    font-weight: 600;
-    font-size: 0.95rem;
-    cursor: pointer;
-    padding: 0;
-    margin-left: 2rem;
-    margin-top: 0.2rem;
-    position: relative;
-    z-index: 2;
-    transition: color 0.2s;
-    touch-action: manipulation;
-}
-
-.timeline-toggle:hover {
-    color: var(--text-primary);
 }
 
 /* ========== 底部信息 ========== */
@@ -507,7 +506,6 @@ body.modal-open {
 .modal-section { margin-bottom: 1.5rem; }
 .modal-section h3 { font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem; }
 .modal-section p { color: var(--text-secondary); line-height: 1.7; font-size: 0.95rem; }
-.modal-section p.empty { color: var(--text-faint); font-style: italic; }
 .modal-section ul { color: var(--text-secondary); line-height: 1.7; font-size: 0.95rem; padding-left: 1.2rem; }
 .modal-section li { margin-bottom: 0.3rem; }
 
@@ -566,15 +564,6 @@ body.modal-open {
     flex-shrink: 0;
     background: var(--copy-bg);
     border: 3px solid var(--accent-border);
-}
-
-.member-modal-avatar.placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-faint);
-    font-size: 1.8rem;
-    border-color: var(--copy-border);
 }
 
 .member-modal-info { flex: 1; min-width: 0; }
@@ -751,21 +740,8 @@ body.modal-open {
     .music-player { bottom: 1.5rem; left: 1.5rem; }
     .survey-link { font-size: 0.85rem; padding: 0.6rem 1.2rem; }
     
-    /* 时间线移动端适配 */
-    .timeline {
-        padding: 1.5rem;
-    }
-    .timeline::before {
-        left: 1.5rem;
-        top: 2rem;
-        bottom: 3.5rem;
-    }
-    .timeline-item {
-        padding-left: 1.5rem;
-        font-size: 0.85rem;
-    }
-    .timeline-toggle {
-        margin-left: 1.5rem;
-        font-size: 0.85rem;
+    /* 移动端时间线卡片略微缩小 */
+    .timeline-card {
+        width: 200px;
     }
 }
