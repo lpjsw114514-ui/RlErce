@@ -44,43 +44,29 @@ document.querySelectorAll('.modal-close').forEach(btn => {
     });
 });
 
-// ========== 工具及游戏卡片点击事件 ==========
-function bindCardClick(elementId, modalId, closePreviousModal = null) {
+// ========== 卡片点击事件 ==========
+function bindCardClick(elementId, modalId) {
     const card = document.getElementById(elementId);
     if (!card) return;
 
     card.addEventListener('click', function(e) {
         e.preventDefault();
-        if (closePreviousModal) {
-            closeModal(closePreviousModal);
-            setTimeout(() => {
-                openModal(modalId);
-            }, 300);
-        } else {
-            openModal(modalId);
-        }
+        openModal(modalId);
     });
 
     card.addEventListener('keydown', function(e) {
         if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            if (closePreviousModal) {
-                closeModal(closePreviousModal);
-                setTimeout(() => {
-                    openModal(modalId);
-                }, 300);
-            } else {
-                openModal(modalId);
-            }
+            openModal(modalId);
         }
     });
 }
 
-// 绑定主界面卡片
 bindCardClick('tomato-card', 'tomato-modal');
 bindCardClick('fqgjx-card', 'fqgjx-modal');
 bindCardClick('ecg-card', 'ecg-modal');
 bindCardClick('snake-card', 'snake-modal');
+bindCardClick('qsg-card', 'qsg-modal');
 bindCardClick('wujing-card', 'wujing-modal');
 bindCardClick('yima-card', 'yima-modal');
 
@@ -231,25 +217,4 @@ document.addEventListener('DOMContentLoaded', function() {
             window.showToast('由于版权问题，此组件在当前国家和地区暂不可用');
         });
     }
-});
-
-// ========== 成长历程展开/收起 ==========
-document.addEventListener('DOMContentLoaded', function() {
-    const toggleBtn = document.getElementById('timeline-toggle');
-    if (!toggleBtn) return;
-
-    toggleBtn.addEventListener('click', function() {
-        const hiddenItems = document.querySelectorAll('.hidden-timeline-item');
-        const isHidden = hiddenItems[0].style.display === 'none';
-
-        hiddenItems.forEach(item => {
-            if (isHidden) {
-                item.style.display = 'block';
-            } else {
-                item.style.display = 'none';
-            }
-        });
-
-        toggleBtn.textContent = isHidden ? '收起' : '更多';
-    });
 });
