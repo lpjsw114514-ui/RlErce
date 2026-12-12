@@ -89,6 +89,10 @@ bindCardClick('yima-card', 'yima-modal');
 bindCardClick('school-card', 'school-list-modal');
 bindCardClick('fuqiao-card', 'fuqiao-modal', 'school-list-modal');
 
+// 工具类多级弹窗
+bindCardClick('gj-tool-card', 'gj-tool-list-modal');
+bindCardClick('gj-tools-card', 'gj-tools-modal', 'gj-tool-list-modal');
+
 // ========== 成员卡片点击事件（弹出模态框） ==========
 document.querySelectorAll('.member-card').forEach(card => {
     card.addEventListener('click', function(e) {

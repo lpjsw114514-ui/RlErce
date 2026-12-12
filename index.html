@@ -86,6 +86,19 @@
                         <p class="tool-desc">各类学校线上入口合集</p>
                     </div>
                 </div>
+
+                <!-- 工具类卡片（带堆叠特效） -->
+                <div class="tool-card" id="gj-tool-card" role="button" tabindex="0">
+                    <div class="stacked-images">
+                        <div class="stacked-img stack-1"></div>
+                        <div class="stacked-img stack-2"></div>
+                        <img src="A23.png" alt="工具类" class="stacked-img stack-main" style="object-fit: cover;">
+                    </div>
+                    <div class="tool-info">
+                        <h3>工具类</h3>
+                        <p class="tool-desc">各类搞怪工具线上入口合集</p>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -497,6 +510,44 @@
             <div class="modal-actions">
                 <a href="https://tcsnlzx.pages.dev" target="_blank" rel="noopener" class="modal-btn">前往网站 →</a>
                 <a href="https://nlzx.pages.dev/" target="_blank" rel="noopener" class="modal-btn modal-btn-secondary">备用网站</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 工具类 列表 Modal -->
+    <div class="modal-overlay" id="gj-tool-list-modal">
+        <div class="modal-content">
+            <button class="modal-close" data-close="gj-tool-list-modal" aria-label="关闭">✕</button>
+            <h2 class="modal-title">工具类</h2>
+            <div class="member-apps-grid" style="margin-top: 1.5rem;">
+                <!-- 搞怪工具箱入口 -->
+                <div class="submenu-app" id="gj-tools-card" role="button" tabindex="0">
+                    <img src="A23.png" alt="搞怪工具箱" class="submenu-app-icon" style="border-radius: 50%; object-fit: cover;">
+                    <span class="submenu-app-name">搞怪工具箱</span>
+                </div>
+                <!-- 以后新增的工具可以放在这里 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 搞怪工具箱 详情 Modal -->
+    <div class="modal-overlay" id="gj-tools-modal">
+        <div class="modal-content">
+            <button class="modal-close" data-close="gj-tools-modal" aria-label="关闭">✕</button>
+            <h2 class="modal-title">搞怪工具箱</h2>
+            
+            <div class="member-modal-header" style="border-bottom: none; padding-bottom: 0; margin-bottom: 1rem;">
+                <img src="A23.png" alt="搞怪工具箱" class="member-modal-avatar" style="object-fit: cover;">
+                <div class="member-modal-info">
+                    <div class="member-modal-name">搞怪工具箱</div>
+                </div>
+            </div>
+            <div class="modal-section">
+                <h3>工具简介</h3>
+                <p>集成了各种有趣、搞怪的小工具和生成器，给你的日常带来一点不一样的乐趣。无需下载，即点即用。</p>
+            </div>
+            <div class="modal-actions">
+                <a href="https://gj-tools.pages.dev" target="_blank" rel="noopener" class="modal-btn">前往使用 →</a>
             </div>
         </div>
     </div>
