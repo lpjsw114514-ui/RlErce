@@ -45,23 +45,38 @@ document.querySelectorAll('.modal-close').forEach(btn => {
 });
 
 // ========== 卡片点击事件 ==========
-function bindCardClick(elementId, modalId) {
+function bindCardClick(elementId, modalId, closePreviousModal = null) {
     const card = document.getElementById(elementId);
     if (!card) return;
 
     card.addEventListener('click', function(e) {
         e.preventDefault();
-        openModal(modalId);
+        if (closePreviousModal) {
+            closeModal(closePreviousModal);
+            setTimeout(() => {
+                openModal(modalId);
+            }, 300);
+        } else {
+            openModal(modalId);
+        }
     });
 
     card.addEventListener('keydown', function(e) {
         if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            openModal(modalId);
+            if (closePreviousModal) {
+                closeModal(closePreviousModal);
+                setTimeout(() => {
+                    openModal(modalId);
+                }, 300);
+            } else {
+                openModal(modalId);
+            }
         }
     });
 }
 
+// 绑定卡片
 bindCardClick('tomato-card', 'tomato-modal');
 bindCardClick('fqgjx-card', 'fqgjx-modal');
 bindCardClick('ecg-card', 'ecg-modal');
@@ -69,6 +84,10 @@ bindCardClick('snake-card', 'snake-modal');
 bindCardClick('qsg-card', 'qsg-modal');
 bindCardClick('wujing-card', 'wujing-modal');
 bindCardClick('yima-card', 'yima-modal');
+
+// 学校型多级弹窗
+bindCardClick('school-card', 'school-list-modal');
+bindCardClick('fuqiao-card', 'fuqiao-modal', 'school-list-modal');
 
 // ========== 成员卡片点击事件（弹出模态框） ==========
 document.querySelectorAll('.member-card').forEach(card => {

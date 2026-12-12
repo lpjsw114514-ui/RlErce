@@ -175,6 +175,65 @@ body.modal-open {
     transform: translateY(-4px);
 }
 
+/* ========== 搞怪型（堆叠图片） ========== */
+.stacked-images {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+}
+
+.stacked-img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    background: var(--copy-bg);
+    border: 2px solid var(--card-bg); /* 白色描边区分层级 */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+/* 底层 */
+.stack-1 {
+    transform: rotate(-12deg) scale(0.9) translate(-8px, -4px);
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+    z-index: 1;
+}
+
+/* 中间层 */
+.stack-2 {
+    transform: rotate(8deg) scale(0.95) translate(6px, 2px);
+    background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+    z-index: 2;
+}
+
+/* 顶层主图 */
+.stack-main {
+    z-index: 3;
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+}
+
+/* 确保主图是 img 标签时样式也正确 */
+img.stack-main {
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    border: 2px solid var(--card-bg);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    background: transparent;
+}
+
+/* 悬停时散开一点 */
+@media (hover: hover) {
+    .tool-card:hover .stack-1 {
+        transform: rotate(-18deg) scale(0.9) translate(-12px, -8px);
+    }
+    .tool-card:hover .stack-2 {
+        transform: rotate(14deg) scale(0.95) translate(10px, 6px);
+    }
+}
+
 /* ========== 成员页 ========== */
 .members-grid {
     display: grid;
@@ -251,7 +310,6 @@ body.modal-open {
     box-shadow: var(--card-shadow);
     border: 1px solid var(--card-border);
     background: var(--card-bg);
-    /* 隐藏默认滚动条并重新美化 */
     scrollbar-width: thin;
     scrollbar-color: var(--accent-border) transparent;
 }
@@ -277,7 +335,7 @@ body.modal-open {
 .timeline-track {
     display: flex;
     gap: 1rem;
-    padding: 1.5rem 1.5rem 2rem 1.5rem; /* 底部留出空间给滚动条 */
+    padding: 1.5rem 1.5rem 2rem 1.5rem;
     width: max-content;
 }
 
@@ -740,8 +798,8 @@ body.modal-open {
     .music-player { bottom: 1.5rem; left: 1.5rem; }
     .survey-link { font-size: 0.85rem; padding: 0.6rem 1.2rem; }
     
-    /* 移动端时间线卡片略微缩小 */
     .timeline-card {
         width: 200px;
     }
+    .stacked-images { width: 48px; height: 48px; }
 }

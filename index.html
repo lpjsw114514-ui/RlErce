@@ -70,6 +70,25 @@
             </div>
         </section>
 
+        <!-- 搞怪型 -->
+        <section class="section">
+            <h2 class="section-title">搞怪型</h2>
+            <div class="tools-grid">
+                <!-- 学校型卡片（带堆叠特效） -->
+                <div class="tool-card" id="school-card" role="button" tabindex="0">
+                    <div class="stacked-images">
+                        <div class="stacked-img stack-1"></div>
+                        <div class="stacked-img stack-2"></div>
+                        <img src="A2.jpg" alt="学校型" class="stacked-img stack-main" style="object-fit: cover;">
+                    </div>
+                    <div class="tool-info">
+                        <h3>学校型</h3>
+                        <p class="tool-desc">各类学校线上入口合集</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- 友情链接 -->
         <section class="section">
             <h2 class="section-title">友情链接</h2>
@@ -384,6 +403,7 @@
                         <h4>安卓版</h4>
                         <div class="cloud-grid">
                             <a href="https://github.com/lpjsw114514-ui/sheshedazuozhan/releases/latest/download/default.APK" target="_blank" rel="noopener" class="cloud-btn">GitHub下载</a>
+                            <a href="https://pan.baidu.com/s/1h8SnXahmClow_NaV4k6sZw?pwd=sczz" target="_blank" rel="noopener" class="cloud-btn">百度网盘</a>
                         </div>
                     </div>
                     <!-- 联机版 -->
@@ -438,6 +458,45 @@
             </div>
             <div class="modal-actions">
                 <a href="https://qsg1.pages.dev" target="_blank" rel="noopener" class="modal-btn">前往游戏 →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 学校型 列表 Modal -->
+    <div class="modal-overlay" id="school-list-modal">
+        <div class="modal-content">
+            <button class="modal-close" data-close="school-list-modal" aria-label="关闭">✕</button>
+            <h2 class="modal-title">学校型</h2>
+            <div class="member-apps-grid" style="margin-top: 1.5rem;">
+                <!-- 奶龙中学入口 -->
+                <div class="submenu-app" id="fuqiao-card" role="button" tabindex="0">
+                    <img src="A2.jpg" alt="太仓市奶龙中学" class="submenu-app-icon" style="border-radius: 50%; object-fit: cover;">
+                    <span class="submenu-app-name">太仓市奶龙中学</span>
+                </div>
+                <!-- 以后新增的学校可以放在这里 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 太仓市奶龙中学 详情 Modal -->
+    <div class="modal-overlay" id="fuqiao-modal">
+        <div class="modal-content">
+            <button class="modal-close" data-close="fuqiao-modal" aria-label="关闭">✕</button>
+            <h2 class="modal-title">太仓市奶龙中学</h2>
+            
+            <div class="member-modal-header" style="border-bottom: none; padding-bottom: 0; margin-bottom: 1rem;">
+                <img src="A2.jpg" alt="太仓市奶龙中学" class="member-modal-avatar" style="object-fit: cover;">
+                <div class="member-modal-info">
+                    <div class="member-modal-name">太仓市奶龙中学</div>
+                </div>
+            </div>
+            <div class="modal-section">
+                <h3>学校简介</h3>
+                <p>太仓市浮桥中学的学生制作的搞怪入口</p>
+            </div>
+            <div class="modal-actions">
+                <a href="https://tcsnlzx.pages.dev" target="_blank" rel="noopener" class="modal-btn">前往网站 →</a>
+                <a href="https://nlzx.pages.dev/" target="_blank" rel="noopener" class="modal-btn modal-btn-secondary">备用网站</a>
             </div>
         </div>
     </div>
